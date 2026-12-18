@@ -1947,6 +1947,80 @@
         display: inline-block;
         box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.35);
       }
+      /* ---- developer touches ---- */
+      .role::before {
+        content: '$ ';
+        color: var(--green);
+      }
+      .codewin {
+        margin-top: 18px;
+      }
+      .codewin pre {
+        font-size: 0.8rem;
+        line-height: 1.75;
+      }
+      .ghgrid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+        margin-top: 30px;
+      }
+      .ghstat {
+        padding: 20px;
+        text-align: center;
+      }
+      .ghstat b {
+        display: block;
+        font-size: 1.5rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .ghstat span {
+        font-size: 0.82rem;
+        color: var(--muted);
+      }
+      a.ghlink:hover {
+        border-color: var(--accent);
+      }
+      .ghlangs {
+        margin-top: 14px;
+        padding: 22px;
+      }
+      .lbar {
+        display: flex;
+        height: 12px;
+        border-radius: 99px;
+        overflow: hidden;
+        background: var(--panel2);
+      }
+      .lbar i {
+        display: block;
+        height: 100%;
+      }
+      .lleg {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 18px;
+        margin-top: 14px;
+        font:
+          500 0.8rem 'JetBrains Mono',
+          monospace;
+        color: var(--muted);
+      }
+      .lleg span::before {
+        content: '';
+        display: inline-block;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        margin-right: 7px;
+        background: var(--c);
+      }
+      @media (max-width: 860px) {
+        .ghgrid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
     </style>
   </head>
   <body>
@@ -2095,6 +2169,25 @@
         </div>
       </section>
 
+      <section id="github" hidden>
+        <div class="wrap">
+          <h2>On GitHub</h2>
+          <p class="sub">Live numbers from my public GitHub profile.</p>
+          <div class="ghgrid">
+            <div class="card ghstat"><b id="ghRepos">-</b><span>Public repositories</span></div>
+            <div class="card ghstat"><b id="ghLang">-</b><span>Most used language</span></div>
+            <div class="card ghstat"><b id="ghLast">-</b><span>Last push</span></div>
+            <a class="card ghstat ghlink" id="ghLink" href="#" target="_blank" rel="noopener"
+              ><b>Open profile &#8599;</b><span>See all my code</span></a
+            >
+          </div>
+          <div class="card ghlangs">
+            <div class="lbar" id="lbar"></div>
+            <div class="lleg" id="lleg"></div>
+          </div>
+        </div>
+      </section>
+
       <section id="experience">
         <div class="wrap">
           <h2>Experience and education</h2>
@@ -2223,6 +2316,22 @@
                 <div class="card stat"><b>MERN</b><span>Full-stack development</span></div>
                 <div class="card stat"><b>Business</b><span>Websites and dashboards</span></div>
                 <div class="card stat"><b>Python</b><span>Systems and data</span></div>
+              </div>
+              <div class="win codewin" aria-label="About Shoba written as code">
+                <div class="bar"><i></i><i></i><i></i><span>shoba.js</span></div>
+                <pre><span class="k">const</span> <span class="p">shoba</span> = {
+  <span class="p">role</span>: <span class="s">"Full-Stack Developer"</span>,
+  <span class="p">education</span>: <span class="s">"BS Computer Science, Sukkur IBA University"</span>,
+  <span class="p">frontend</span>: [<span class="s">"HTML"</span>, <span class="s">"CSS"</span>, <span class="s">"JavaScript"</span>, <span class="s">"React"</span>],
+  <span class="p">backend</span>: [<span class="s">"Node.js"</span>, <span class="s">"Express"</span>],
+  <span class="p">databases</span>: [<span class="s">"MySQL"</span>, <span class="s">"MongoDB"</span>, <span class="s">"SQLite"</span>, <span class="s">"Firebase"</span>],
+  <span class="p">python</span>: [<span class="s">"Tkinter"</span>, <span class="s">"Pandas"</span>, <span class="s">"Seaborn"</span>, <span class="s">"Matplotlib"</span>],
+  <span class="p">also</span>: [<span class="s">"Cisco Packet Tracer"</span>, <span class="s">"UML diagrams"</span>],
+  <span class="p">openToFreelance</span>: <span class="k">true</span>,
+  <span class="p">hire</span>() {
+    <span class="k">return</span> <span class="s">"Let's build something together."</span>;
+  }
+};</pre>
               </div>
             </div>
           </div>
@@ -2484,7 +2593,7 @@
           img: 'img/fastfood.PNG',
           langs: ['React', 'Styled Components'],
           text: 'Menu page with categories for snacks, food, drinks and sweets, and a details button on every dish. Part of the FoodyZone restaurant project.',
-          github: 'https://github.com/Shobar21/foodWebsite',
+          github: 'https://github.com/Shobar21/Myproject',
           live: '',
           demo: '',
         },
@@ -2562,7 +2671,7 @@
           img: 'img/py-laptop.png',
           langs: ['Python'],
           text: 'A Python project that predicts the price of a laptop.',
-          github: 'https://github.com/Shobar21/Laptop-price-predictor-Project',
+          github: '',
           live: '',
           demo: '',
         },
@@ -2603,17 +2712,17 @@
       // ===== LIVE LINKS: paste the link between the quotes. A green "Live" button appears on that project automatically. =====
       const liveLinks = {
         Odyra: '',
-        'AI-Image-Generator': '',
-        'FYP-Project': '',
+        'AI-Image-Generator': 'https://image-generator-gules-seven.vercel.app/',
+        'FYP-Project': 'https://fyp-project-tawny.vercel.app/',
         'Task-Management': 'https://task-management-client-ebon.vercel.app',
         foodWebsite: '',
         'Firebase-Contact-App': 'https://contact-app-4txh.vercel.app',
         Flistechnologies: '',
-        Fastfood: '',
+        Fastfood: 'https://myproject-nu-black.vercel.app/',
         HealthCare: 'https://health-care-dun.vercel.app/',
-        '3d-Animated-Website': '',
+        '3d-Animated-Website': 'https://3-d-animated-website-tau.vercel.app/',
         'feedback-app': 'https://feedback-app-ivory-nu.vercel.app/',
-        'Dice-Game': '',
+        'Dice-Game': 'https://dice-game-navy-eta.vercel.app/',
         'Online-Meeting-Management': '',
         'IT-Ticket-Services': '',
         'Laptop-Price-Predictor': '',
@@ -2626,13 +2735,13 @@
       })
       // ===== DEMO VIDEO LINKS (for example a Google Drive video shared as "Anyone with the link"): a "Watch demo" button appears. =====
       const demoLinks = {
-        Odyra: '',
+        Odyra: 'https://drive.google.com/file/d/1lhh71LkJdxjUGW1SSlMX3S0FjpqzYTZT/preview',
         'AI-Image-Generator': '',
         'FYP-Project': '',
         'Task-Management': '',
-        foodWebsite: '',
+        foodWebsite: 'https://drive.google.com/file/d/1uVXY-bhsCf1r5F_heVwfYnsyZGffBMpB/preview',
         'Firebase-Contact-App': '',
-        Flistechnologies: '',
+        Flistechnologies: 'https://drive.google.com/file/d/1CMYeKq5aLkr0T8pYNzdYZm6qaVfC8FMu/preview',
         Fastfood: '',
         HealthCare: '',
         '3d-Animated-Website': '',
@@ -2941,6 +3050,42 @@
         .map((t) => `<span>${t}</span>`)
         .join('')
       document.getElementById('mtrack').innerHTML = mt + mt
+      /* live GitHub numbers (the section stays hidden if GitHub cannot be reached) */
+      ;(async () => {
+        try {
+          const user = contact.github.split('/').filter(Boolean).pop()
+          const r = await fetch(`https://api.github.com/users/${user}/repos?per_page=100&sort=pushed`)
+          if (!r.ok) throw new Error('github')
+          const repos = (await r.json()).filter((x) => !x.fork && x.name.toLowerCase() !== user.toLowerCase())
+          if (!repos.length) return
+          const count = {}
+          repos.forEach((x) => {
+            if (x.language) count[x.language] = (count[x.language] || 0) + 1
+          })
+          const langs = Object.entries(count).sort((a, b) => b[1] - a[1])
+          const total = langs.reduce((a, l) => a + l[1], 0) || 1
+          const colors = { JavaScript: '#f1e05a', Python: '#3572A5', HTML: '#e34c26', CSS: '#8a63d2', Java: '#b07219' }
+          const colr = (n) => colors[n] || '#8b93a7'
+          document.getElementById('ghRepos').textContent = repos.length
+          document.getElementById('ghLang').textContent = langs[0] ? langs[0][0] : '-'
+          const last = new Date(Math.max(...repos.map((x) => new Date(x.pushed_at))))
+          document.getElementById('ghLast').textContent = last.toLocaleDateString('en', {
+            month: 'short',
+            year: 'numeric',
+          })
+          document.getElementById('ghLink').href = contact.github
+          document.getElementById('lbar').innerHTML = langs
+            .map(
+              (l) =>
+                `<i style="width:${((l[1] / total) * 100).toFixed(1)}%;background:${colr(l[0])}" title="${esc(l[0])}"></i>`,
+            )
+            .join('')
+          document.getElementById('lleg').innerHTML = langs
+            .map((l) => `<span style="--c:${colr(l[0])}">${esc(l[0])} ${Math.round((l[1] / total) * 100)}%</span>`)
+            .join('')
+          document.getElementById('github').hidden = false
+        } catch (e) {}
+      })()
       /* fade-up reveal on scroll */
       if (!matchMedia('(prefers-reduced-motion:reduce)').matches && 'IntersectionObserver' in window) {
         const io = new IntersectionObserver(
